@@ -1,0 +1,15 @@
+SNOWRIDE — DÉMARRAGE DANS INTELLIJ IDEA
+
+1. Décompresser SnowRide.zip.
+2. Dans IntelliJ IDEA, ouvrir le dossier SnowRide (celui qui contient pom.xml), et non un dossier parent ou le dossier src.
+3. Si IntelliJ indique qu’un SDK est introuvable : ouvrir File > Project Structure > Project (ou Project SDK), puis sélectionner un JDK installé, version 17 ou supérieure. Le projet compile en Java 17; Java 17, 21 ou plus récent convient.
+4. Recharger le projet Maven depuis la fenêtre Maven (Reload All Maven Projects).
+5. Lancer la configuration « SnowRide » ou exécuter la classe Main.
+
+La configuration fournie fait hériter le module snowride du JDK du projet. Le chemin d’installation d’un JDK dépend de chaque ordinateur; si aucun JDK n’est installé, installer un JDK 17+ puis le sélectionner dans IntelliJ.
+
+Lancement console hors IntelliJ depuis la racine du projet :
+  mvn clean verify
+  java -jar target/snowride-1.0.0.jar --cli
+
+La commande Maven compile et assemble le JAR. Le ZIP source ne contient pas de fichiers de tests JUnit (Maven indique « No tests to run »); le smoke test console a été réalisé séparément lors de la vérification de livraison.

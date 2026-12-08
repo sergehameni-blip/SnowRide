@@ -1,0 +1,9 @@
+id;nom;altitude
+C1;Village_Principal;900
+C2;Gare_Depart;950
+C3;Plateau_Bas;1300
+C4;Plateau_Haut;1600
+C5;Sommet_Ouest;2200
+C6;Sommet_Est;2100
+C7;Col_Central;1900
+C8;Refuge_Montagne;2000

@@ -1,0 +1,6 @@
+id;nom;sommet;type
+CI1;Restaurant_Sommet_Ouest;C5;RESTAURANT
+CI2;Refuge_de_Montagne;C8;RESTAURANT
+CI3;Poste_Secours_Col;C7;POSTE_SECOURS
+CI4;Sanitaires_Plateau;C4;SANITAIRES
+CI5;Parking_Village;C1;PARKING

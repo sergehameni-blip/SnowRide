@@ -1,0 +1,9 @@
+id;nom;depart;arrivee;type;duree;etat
+CR1;Telecabine_Principale;C2;C5;TELECABINE;18.0;OUVERT
+CR2;Telesiege_Est;C4;C6;TELESIEGE;10.0;OUVERT
+CR3;Telesiege_Ouest;C3;C5;TELESIEGE;14.0;OUVERT
+CR4;Telecabine_Central;C3;C7;TELECABINE;12.0;OUVERT
+CR5;Tapis_Village;C1;C2;TAPIS;5.0;OUVERT
+CR6;Teleski_Col;C4;C7;TELESKI;7.0;OUVERT
+CR7;Telesiege_Refuge;C4;C8;TELESIEGE;8.0;OUVERT
+CR8;Telesiege_Haut;C2;C4;TELESIEGE;9.0;OUVERT

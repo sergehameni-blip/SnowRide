@@ -1,0 +1,6 @@
+id;nom;depart;arrivee;niveau;longueur;etat
+P1;Verte_Village;S3;S2;VERTE;1500.0;FERME
+P2;Bleue_Nord;S3;S4;BLEUE;2200.0;FERME
+P3;Rouge_Express;S3;S1;ROUGE;3000.0;OUVERT
+P4;Bleue_Restaurant;S4;S5;BLEUE;1200.0;OUVERT
+P5;Verte_Retour;S5;S2;VERTE;800.0;OUVERT

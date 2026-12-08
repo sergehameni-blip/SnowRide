@@ -1,0 +1,4 @@
+id;nom;sommet;type
+I1;Restaurant_Altitude;S5;RESTAURANT
+I2;Poste_Secours;S3;POSTE_SECOURS
+I3;Depart_Principal;S2;DEPART_PISTE

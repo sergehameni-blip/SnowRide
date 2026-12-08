@@ -1,0 +1,3 @@
+id;nom;sommet;type
+TI1;Secours_Sommet;T3;POSTE_SECOURS
+TI2;Parking_Base;T1;PARKING

@@ -1,0 +1,6 @@
+id;nom;depart;arrivee;type;duree;etat
+TR1;Telesiege_A;T1;T3;TELESIEGE;15.0;OUVERT
+TR2;Teleski_B;T2;T4;TELESKI;6.0;OUVERT
+TR3;Telecabine_Sommet;T2;T3;TELECABINE;10.0;OUVERT
+TR4;Tapis_Plateau;T1;T2;TAPIS;4.0;OUVERT
+TR5;Telesiege_Isole;T6;T5;TELESIEGE;3.0;OUVERT

@@ -1,0 +1,5 @@
+id;nom;depart;arrivee;type;duree;etat
+R2;Telesiege_Nord;S4;S3;TELESIEGE;8.0;OUVERT
+R3;Teleski_Resto;S5;S4;TELESKI;5.0;OUVERT
+R4;Tapis_Village;S1;S2;TAPIS;3.0;OUVERT
+R1;Telecabine_Village;S2;S3;TELECABINE;12.0;FERME

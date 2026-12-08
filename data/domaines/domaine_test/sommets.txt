@@ -1,0 +1,7 @@
+id;nom;altitude
+T1;Base;800
+T2;Plateau;1200
+T3;Sommet_A;1800
+T4;Sommet_B;1700
+T5;Zone_Isolee;1500
+T6;Carrefour;1400

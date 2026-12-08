@@ -1,0 +1,6 @@
+id;nom;altitude
+S1;Village;1200
+S2;Depart_Telecabine;1250
+S3;Sommet_Principal;2100
+S4;Sommet_Nord;1900
+S5;Restaurant_Altitude;1800

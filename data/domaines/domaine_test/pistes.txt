@@ -1,0 +1,7 @@
+id;nom;depart;arrivee;niveau;longueur;etat
+TP1;Verte_Base;T3;T2;VERTE;1000;OUVERT
+TP2;Bleue_A;T3;T4;BLEUE;1500;OUVERT
+TP3;Rouge_Rapide;T4;T2;ROUGE;2000;OUVERT
+TP4;Noire_Extreme;T3;T1;NOIRE;3500;OUVERT
+TP5;Verte_Carrefour;T5;T6;VERTE;600;OUVERT
+TP6;Bleue_Isolee;T6;T2;BLEUE;800;FERME
