@@ -27,7 +27,7 @@ public class Main {
                 gui = new SnowRideGUI();
                 gui.setVisible(true);
 
-                // Redirige la sortie standard vers la fois le terminal physique et la fenêtre Swing
+                // Redirige la sortie standard vers la fois le terminal physique et la fenetre Swing
                 PrintStream guiOut = gui.getPrintStream();
                 PrintStream consoleOut = System.out;
                 PrintStream combinedOut = new PrintStream(new OutputStream() {
@@ -51,17 +51,17 @@ public class Main {
         // 1. Couche Persistance (Repository)
         DomaineRepository repository = new FileDomaineRepository();
 
-        // 2. Couche Métier (Services)
+        // 2. Couche Metier (Services)
         DomaineService domaineService = new DomaineService(repository);
         RechercheService rechercheService = new RechercheService(domaineService);
         GestionService gestionService = new GestionService(domaineService);
 
-        // 3. Couche Présentation (Views)
+        // 3. Couche Presentation (Views)
         ConsoleView consoleView = new ConsoleView(gui);
         UsagerView usagerView = new UsagerView();
         GestionnaireView gestionnaireView = new GestionnaireView();
 
-        // 4. Couche Contrôle (Controllers)
+        // 4. Couche Controle (Controllers)
         UsagerController usagerController = new UsagerController(
                 domaineService, rechercheService, consoleView, usagerView);
 

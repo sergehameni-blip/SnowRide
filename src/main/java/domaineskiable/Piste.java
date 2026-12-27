@@ -39,13 +39,13 @@ public class Piste extends Arc {
                  NiveauPiste niveau, int longueur, double denivele, EtatArc etat) {
         super(id, nom, etat, sommetDepart, sommetArrivee);
         if (niveau == null) {
-            throw new IllegalArgumentException("Le niveau de la piste ne peut pas être nul.");
+            throw new IllegalArgumentException("Le niveau de la piste ne peut pas etre nul.");
         }
         if (longueur <= 0) {
-            throw new IllegalArgumentException("La longueur de la piste doit être strictement positive : " + longueur);
+            throw new IllegalArgumentException("La longueur de la piste doit etre strictement positive : " + longueur);
         }
         if (denivele < 0) {
-            throw new IllegalArgumentException("Le dénivelé ne peut pas être négatif : " + denivele);
+            throw new IllegalArgumentException("Le denivele ne peut pas etre negatif : " + denivele);
         }
         this.niveau = niveau;
         this.longueur = longueur;
@@ -95,7 +95,7 @@ public class Piste extends Arc {
 
     @Override
     public int getCapaciteHoraire() {
-        return Integer.MAX_VALUE; // Capacité virtuellement illimitée par rapport aux remontées
+        return Integer.MAX_VALUE; // Capacite virtuellement illimitee par rapport aux remontees
     }
 
     public double getDenivele() {

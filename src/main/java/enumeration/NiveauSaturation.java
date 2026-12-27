@@ -2,9 +2,9 @@ package enumeration;
 
 public enum NiveauSaturation {
     FLUIDE("Fluide (< 70%)"),
-    MODERE("Modéré (70% - 85%)"),
+    MODERE("Modere (70% - 85%)"),
     SATURATION_IMMINENTE("Saturation imminente (85% - 100%)"),
-    SATURE("Saturé (>= 100%)");
+    SATURE("Sature (>= 100%)");
 
     private final String libelle;
 

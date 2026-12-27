@@ -49,7 +49,7 @@ public class AlgorithmeBFS {
                     continue;
                 }
 
-                // Permet de repasser par un même arc (ex: télésiège) jusqu'à 2 fois, conformément aux remarques du professeur
+                // Permet de repasser par un meme arc (ex: telesiege) jusqu'a 2 fois, conformement aux remarques du professeur
                 int nbPassages = etat.passagesParArc().getOrDefault(arc.getId(), 0);
                 if (nbPassages >= 2) {
                     continue;

@@ -13,24 +13,24 @@ public class GestionService {
 
     public GestionService(DomaineService domaineService) {
         if (domaineService == null) {
-            throw new IllegalArgumentException("Le DomaineService ne peut pas être nul.");
+            throw new IllegalArgumentException("Le DomaineService ne peut pas etre nul.");
         }
         this.domaineService = domaineService;
     }
 
     public String modifierEtatArc(String idArc, EtatArc nouvelEtat) {
-        domaineService.getDomaineActuel(); // Vérifie que le domaine est chargé
+        domaineService.getDomaineActuel(); // Verifie que le domaine est charge
         Arc arc = domaineService.getArcParId(idArc)
-                .orElseThrow(() -> new SnowRideException("Équipement avec l'identifiant '" + idArc + "' introuvable."));
+                .orElseThrow(() -> new SnowRideException("Equipement avec l'identifiant '" + idArc + "' introuvable."));
 
         if (arc.getEtat() == nouvelEtat) {
-            return String.format("L'équipement '%s' (%s) est DÉJÀ %s. Aucune modification effectuée.",
+            return String.format("L'equipement '%s' (%s) est DEJA %s. Aucune modification effectuee.",
                     arc.getNom(), arc.getId(), nouvelEtat.getLibelle().toLowerCase());
         }
 
         EtatArc ancienEtat = arc.getEtat();
         arc.setEtat(nouvelEtat);
-        return String.format("Modification effectuée : '%s' (%s) est passé de %s à %s.",
+        return String.format("Modification effectuee : '%s' (%s) est passe de %s a %s.",
                 arc.getNom(), arc.getId(), ancienEtat.getLibelle(), nouvelEtat.getLibelle());
     }
 

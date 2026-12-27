@@ -70,11 +70,11 @@ public class GraphePanel extends JPanel {
         int n = sommets.size();
         for (int i = 0; i < n; i++) {
             Sommet s = sommets.get(i);
-            // Y inversement proportionnel à l'altitude (plus haute altitude = plus haut sur l'écran)
+            // Y inversement proportionnel a l'altitude (plus haute altitude = plus haut sur l'ecran)
             double altRatio = (double) (s.getAltitude() - minAlt) / altDelta;
             int y = paddingTop + (int) ((1.0 - altRatio) * innerH);
 
-            // Répartition X
+            // Repartition X
             int x = paddingX + (int) ((double) i / (Math.max(1, n - 1)) * innerW);
             positionsSommets.put(s.getId(), new int[]{x, y});
         }
@@ -90,7 +90,7 @@ public class GraphePanel extends JPanel {
         if (domaine == null || domaine.getGraphe() == null) {
             g2.setColor(new Color(150, 165, 185));
             g2.setFont(new Font("Segoe UI", Font.BOLD, 15));
-            g2.drawString("Aucun domaine skiable chargé.", 30, 40);
+            g2.drawString("Aucun domaine skiable charge.", 30, 40);
             return;
         }
 
@@ -100,10 +100,10 @@ public class GraphePanel extends JPanel {
 
         Graphe graphe = domaine.getGraphe();
 
-        // 1. Dessiner le titre et la légende
+        // 1. Dessiner le titre et la legende
         dessinerLegende(g2);
 
-        // 2. Dessiner les Arcs (Pistes et Remontées)
+        // 2. Dessiner les Arcs (Pistes et Remontees)
         for (Arc arc : graphe.getArcs()) {
             boolean enSurbrillance = cheminSurbrillance.contains(arc);
             dessinerArc(g2, arc, enSurbrillance);
@@ -143,17 +143,17 @@ public class GraphePanel extends JPanel {
         g2.setColor(couleurArc);
 
         if (arc instanceof RemonteeMecanique) {
-            // Ligne en pointillés pour remontée mécanique
+            // Ligne en pointilles pour remontee mecanique
             float[] dash = {6.0f, 4.0f};
             g2.setStroke(new BasicStroke(epaisseur, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 10.0f, dash, 0.0f));
         } else {
             g2.setStroke(new BasicStroke(epaisseur, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         }
 
-        // Tracé direct
+        // Trace direct
         g2.drawLine(x1, y1, x2, y2);
 
-        // Flèche d'orientation directionnelle
+        // Fleche d'orientation directionnelle
         dessinerFleche(g2, x1, y1, x2, y2, couleurArc, surbrillance ? 8 : 6);
     }
 
@@ -163,7 +163,7 @@ public class GraphePanel extends JPanel {
         double dist = Math.hypot(dx, dy);
         if (dist < 1) return;
 
-        // Placer la flèche à 65% du segment
+        // Placer la fleche a 65% du segment
         double posX = x1 + dx * 0.65;
         double posY = y1 + dy * 0.65;
         double angle = Math.atan2(dy, dx);
@@ -185,11 +185,11 @@ public class GraphePanel extends JPanel {
         int y = p[1];
         int r = 14;
 
-        // Disque extérieur
+        // Disque exterieur
         g2.setColor(new Color(41, 128, 185));
         g2.fillOval(x - r, y - r, r * 2, r * 2);
 
-        // Disque intérieur
+        // Disque interieur
         g2.setColor(Color.WHITE);
         g2.setStroke(new BasicStroke(2.0f));
         g2.drawOval(x - r, y - r, r * 2, r * 2);
@@ -213,18 +213,18 @@ public class GraphePanel extends JPanel {
     private void dessinerLegende(Graphics2D g2) {
         g2.setFont(new Font("Segoe UI", Font.BOLD, 13));
         g2.setColor(Color.WHITE);
-        g2.drawString("🏔️ " + (domaine != null ? domaine.getNom() : "") + " – Vue Graphique du Domaine", 15, 25);
+        g2.drawString(" " + (domaine != null ? domaine.getNom() : "") + " - Vue Graphique du Domaine", 15, 25);
 
         g2.setFont(new Font("Segoe UI", Font.PLAIN, 10));
         int lx = 15;
         int ly = 45;
 
-        // Légendes
+        // Legendes
         dessinerPuce(g2, lx, ly, new Color(46, 204, 113), "Piste Verte");
         dessinerPuce(g2, lx + 90, ly, new Color(52, 152, 219), "Piste Bleue");
         dessinerPuce(g2, lx + 180, ly, new Color(231, 76, 60), "Piste Rouge");
         dessinerPuce(g2, lx + 270, ly, new Color(60, 60, 60), "Piste Noire");
-        dessinerPuce(g2, lx + 360, ly, new Color(241, 196, 15), "--- Remontée Mécanique");
+        dessinerPuce(g2, lx + 360, ly, AlpineTheme.REMONTEE_OUVERTE, "--- Remontee Mecanique");
     }
 
     private void dessinerPuce(Graphics2D g2, int x, int y, Color c, String text) {

@@ -25,10 +25,10 @@ public class Sommet {
 
     public Sommet(String id, String nom, int altitude, TypeInfrastructure type) {
         if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("L'identifiant du sommet ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("L'identifiant du sommet ne peut pas etre nul ou vide.");
         }
         if (nom == null || nom.isBlank()) {
-            throw new IllegalArgumentException("Le nom du sommet ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("Le nom du sommet ne peut pas etre nul ou vide.");
         }
         this.id = id;
         this.nom = nom;

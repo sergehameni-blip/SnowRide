@@ -25,9 +25,6 @@ public class MenuController {
         this.usagerView = usagerView;
     }
 
-    /**
-     * Démarre la boucle principale du programme.
-     */
     public void demarrer() {
         consoleView.afficherMessage("""
                 ==================================================
@@ -36,11 +33,11 @@ public class MenuController {
                           ECE Paris - ING2 - 2026-2027
                 ==================================================""");
 
-        // Chargement automatique du premier domaine disponible au démarrage si possible
+        // Chargement automatique du premier domaine disponible au demarrage si possible
         initialiserDomaineParDefaut();
 
         String[] options = {
-                "Sélectionner un domaine skiable",
+                "Selectionner un domaine skiable",
                 "Espace Usager",
                 "Espace Gestionnaire",
                 "Informations sur le domaine",
@@ -53,7 +50,7 @@ public class MenuController {
             if (domaineService.isDomaineCharge()) {
                 titre += " (Domaine actif : " + domaineService.getDomaineActuel().getNom() + ")";
             } else {
-                titre += " (Aucun domaine chargé)";
+                titre += " (Aucun domaine charge)";
             }
             consoleView.afficherMenu(titre, options);
 
@@ -64,7 +61,7 @@ public class MenuController {
                 case 3 -> accederEspaceGestionnaire();
                 case 4 -> afficherInfosDomaine();
                 case 5 -> {
-                    consoleView.afficherMessage("\nMerci d'avoir utilisé SnowRide. Bon ski et à bientôt !");
+                    consoleView.afficherMessage("\nMerci d'avoir utilise SnowRide. Bon ski et a bientot !");
                     quitter = true;
                 }
             }
@@ -79,18 +76,18 @@ public class MenuController {
                 String prefere = domaines.contains("alpes_demo") ? "alpes_demo" : domaines.get(0);
                 domaineService.chargerDomaine(prefere);
                 consoleView.actualiserDomaine(domaineService.getDomaineActuel());
-                consoleView.afficherSucces("Domaine initialisé automatiquement : " + domaineService.getDomaineActuel().getNom());
+                consoleView.afficherSucces("Domaine initialise automatiquement : " + domaineService.getDomaineActuel().getNom());
             } catch (Exception e) {
-                consoleView.afficherAvertissement("Veuillez sélectionner un domaine manuellement.");
+                consoleView.afficherAvertissement("Veuillez selectionner un domaine manuellement.");
             }
         }
     }
 
     private void selectionnerDomaine() {
-        consoleView.afficherTitre("SÉLECTION D'UN DOMAINE SKIABLE");
+        consoleView.afficherTitre("SELECTION D'UN DOMAINE SKIABLE");
         List<String> domaines = domaineService.getDomainesDisponibles();
         if (domaines.isEmpty()) {
-            consoleView.afficherErreur("Aucun domaine skiable trouvé dans le répertoire data/domaines/.");
+            consoleView.afficherErreur("Aucun domaine skiable trouve dans le repertoire data/domaines/.");
             return;
         }
 
@@ -100,13 +97,13 @@ public class MenuController {
         }
         System.out.printf("%d. Annuler%n", domaines.size() + 1);
 
-        int choix = consoleView.lireEntier("Sélectionnez un domaine", 1, domaines.size() + 1);
+        int choix = consoleView.lireEntier("Selectionnez un domaine", 1, domaines.size() + 1);
         if (choix <= domaines.size()) {
             String nomDossier = domaines.get(choix - 1);
             try {
                 domaineService.chargerDomaine(nomDossier);
                 consoleView.actualiserDomaine(domaineService.getDomaineActuel());
-                consoleView.afficherSucces("Domaine '" + domaineService.getDomaineActuel().getNom() + "' chargé avec succès.");
+                consoleView.afficherSucces("Domaine '" + domaineService.getDomaineActuel().getNom() + "' charge avec succes.");
             } catch (SnowRideException e) {
                 consoleView.afficherErreur("Impossible de charger le domaine : " + e.getMessage());
             }
@@ -132,7 +129,7 @@ public class MenuController {
 
     private boolean verifierDomaineCharge() {
         if (!domaineService.isDomaineCharge()) {
-            consoleView.afficherAvertissement("Aucun domaine n'est actuellement chargé. Veuillez d'abord en sélectionner un (Option 1).");
+            consoleView.afficherAvertissement("Aucun domaine n'est actuellement charge. Veuillez d'abord en selectionner un (Option 1).");
             return false;
         }
         return true;

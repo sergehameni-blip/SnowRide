@@ -6,9 +6,9 @@ public enum TypeInfrastructure {
     SANITAIRES("Sanitaires"),
     POSTE_SECOURS("Poste de secours"),
     PARKING("Parking"),
-    DEPART_PISTE("Départ de piste"),
+    DEPART_PISTE("Depart de piste"),
     POINT_VUE("Point de vue panoramique"),
-    ZONE_DEBUTANT("Espace débutant");
+    ZONE_DEBUTANT("Espace debutant");
 
     private final String libelle;
 

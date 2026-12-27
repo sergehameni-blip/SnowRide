@@ -6,6 +6,9 @@ import enumeration.TypeRemontee;
 
 public class RemonteeMecanique extends Arc {
 
+    /** Capacite horaire par defaut (en skieurs/heure) appliquee si aucune valeur specifique n'est fournie. */
+    public static final int CAPACITE_PAR_DEFAUT = 1200;
+
     private final TypeRemontee typeRemontee;
     private final double dureeEstimee;
     private double tempsAttenteEstime;
@@ -14,32 +17,32 @@ public class RemonteeMecanique extends Arc {
 
     public RemonteeMecanique(String id, String nom, EtatArc etat, Sommet sommetDepart, Sommet sommetArrivee,
                               TypeRemontee typeRemontee, double dureeEstimee) {
-        this(id, nom, sommetDepart, sommetArrivee, typeRemontee, dureeEstimee, etat, 1200);
+        this(id, nom, sommetDepart, sommetArrivee, typeRemontee, dureeEstimee, etat, CAPACITE_PAR_DEFAUT);
     }
 
     public RemonteeMecanique(String id, String nom, Sommet sommetDepart, Sommet sommetArrivee,
                               TypeRemontee typeRemontee, double dureeEstimee) {
-        this(id, nom, sommetDepart, sommetArrivee, typeRemontee, dureeEstimee, EtatArc.OUVERT, 1200);
+        this(id, nom, sommetDepart, sommetArrivee, typeRemontee, dureeEstimee, EtatArc.OUVERT, CAPACITE_PAR_DEFAUT);
     }
 
     public RemonteeMecanique(String id, String nom, Sommet sommetDepart, Sommet sommetArrivee,
                               TypeRemontee typeRemontee, double dureeEstimee, EtatArc etat) {
-        this(id, nom, sommetDepart, sommetArrivee, typeRemontee, dureeEstimee, etat, 1200);
+        this(id, nom, sommetDepart, sommetArrivee, typeRemontee, dureeEstimee, etat, CAPACITE_PAR_DEFAUT);
     }
 
     public RemonteeMecanique(String id, String nom, Sommet sommetDepart, Sommet sommetArrivee,
                               TypeRemontee typeRemontee, double dureeEstimee, EtatArc etat, int capaciteSkieursHeure) {
         super(id, nom, etat, sommetDepart, sommetArrivee);
         if (typeRemontee == null) {
-            throw new IllegalArgumentException("Le type de remontée ne peut pas être nul.");
+            throw new IllegalArgumentException("Le type de remontee ne peut pas etre nul.");
         }
         if (dureeEstimee <= 0) {
-            throw new IllegalArgumentException("La durée de la remontée doit être strictement positive : " + dureeEstimee);
+            throw new IllegalArgumentException("La duree de la remontee doit etre strictement positive : " + dureeEstimee);
         }
         this.typeRemontee = typeRemontee;
         this.dureeEstimee = dureeEstimee;
         this.tempsAttenteEstime = 0.0;
-        this.capaciteSkieursHeure = capaciteSkieursHeure > 0 ? capaciteSkieursHeure : 1200;
+        this.capaciteSkieursHeure = capaciteSkieursHeure > 0 ? capaciteSkieursHeure : CAPACITE_PAR_DEFAUT;
         this.debitEstimeSkieursHeure = 0;
     }
 

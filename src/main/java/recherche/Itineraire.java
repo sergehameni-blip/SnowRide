@@ -17,7 +17,7 @@ public class Itineraire {
 
     public Itineraire(List<Arc> arcs) {
         if (arcs == null) {
-            throw new IllegalArgumentException("La liste des arcs de l'itinéraire ne peut pas être nulle.");
+            throw new IllegalArgumentException("La liste des arcs de l'itineraire ne peut pas etre nulle.");
         }
         this.arcs = new ArrayList<>(arcs);
         this.sommetsTraverses = new ArrayList<>();
@@ -44,15 +44,15 @@ public class Itineraire {
 
     public String afficher() {
         if (estVide()) {
-            return "Itinéraire vide - aucun trajet disponible.";
+            return "Itineraire vide - aucun trajet disponible.";
         }
         StringBuilder sb = new StringBuilder();
-        sb.append("=== ITINÉRAIRE ===\n");
-        sb.append(String.format("Durée totale : %.1f min | Longueur descentes : %d m%n", dureeTotal, longueurTotal));
-        sb.append("Étapes :\n");
+        sb.append("=== ITINERAIRE ===\n");
+        sb.append(String.format("Duree totale : %.1f min | Longueur descentes : %d m%n", dureeTotal, longueurTotal));
+        sb.append("Etapes :\n");
         for (int i = 0; i < arcs.size(); i++) {
             Arc arc = arcs.get(i);
-            sb.append(String.format("  %d. [%s] %s : %s → %s (%.1f min)%n",
+            sb.append(String.format("  %d. [%s] %s : %s  ->  %s (%.1f min)%n",
                     i + 1,
                     arc.getClass().getSimpleName(),
                     arc.getNom(),

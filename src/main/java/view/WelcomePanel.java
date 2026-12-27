@@ -55,7 +55,7 @@ public class WelcomePanel extends JPanel {
         setBackground(AlpineTheme.BLEU_NUIT);
         chargerImages();
 
-        // Effet parallax léger et fluide sur l'image panoramique
+        // Effet parallax leger et fluide sur l'image panoramique
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
             public void mouseMoved(MouseEvent e) {
@@ -70,7 +70,7 @@ public class WelcomePanel extends JPanel {
             }
         });
 
-        // Contenu superposé sur l'image panoramique
+        // Contenu superpose sur l'image panoramique
         JPanel overlay = new JPanel(new BorderLayout(20, 20));
         overlay.setOpaque(false);
         overlay.setBorder(BorderFactory.createEmptyBorder(34, 42, 30, 42));
@@ -82,7 +82,7 @@ public class WelcomePanel extends JPanel {
 
         JPanel badgeRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         badgeRow.setOpaque(false);
-        JLabel badge = new JLabel("  ALPES FRANÇAISES  •  DOMAINE SKIABLE CONNECTÉ  ");
+        JLabel badge = new JLabel("  ALPES FRANCAISES: DOMAINE SKIABLE CONNECTE  ");
         badge.setFont(AlpineTheme.FONT_SMALL);
         badge.setForeground(AlpineTheme.BLEU_NUIT);
         badge.setOpaque(true);
@@ -96,7 +96,7 @@ public class WelcomePanel extends JPanel {
         heroTitle.setForeground(AlpineTheme.BLANC_NEIGE);
         heroTitle.setAlignmentX(LEFT_ALIGNMENT);
 
-        JLabel heroSubtitle = new JLabel("<html><div style='width:580px;'>Explorez les sommets, découvrez vos itinéraires et profitez pleinement de votre domaine skiable.</div></html>");
+        JLabel heroSubtitle = new JLabel("<html><div style='width:580px;'>Explorez les sommets, decouvrez vos itineraires et profitez pleinement de votre domaine skiable.</div></html>");
         heroSubtitle.setFont(AlpineTheme.FONT_SUBHERO);
         heroSubtitle.setForeground(AlpineTheme.GRIS_MONTAGNE);
         heroSubtitle.setAlignmentX(LEFT_ALIGNMENT);
@@ -105,22 +105,22 @@ public class WelcomePanel extends JPanel {
         ctaRow.setOpaque(false);
         ctaRow.setAlignmentX(LEFT_ALIGNMENT);
 
-        JButton btnCarte3D = AlpineTheme.creerBoutonAlpin("🏔️ Explorer la Carte 3D", AlpineTheme.ORANGE_SOLAIRE, AlpineTheme.BLEU_NUIT);
+        JButton btnCarte3D = AlpineTheme.creerBoutonAlpin("Explorer la Carte 3D", AlpineTheme.ORANGE_SOLAIRE, AlpineTheme.BLEU_NUIT);
         btnCarte3D.addActionListener(e -> onOuvrirCarte3D.run());
 
-        JButton btnUsager = AlpineTheme.creerBoutonAlpin("🎿 Espace Skieur", AlpineTheme.BLEU_ALPIN, AlpineTheme.BLANC_NEIGE);
+        JButton btnUsager = AlpineTheme.creerBoutonAlpin("Espace Skieur", AlpineTheme.BLEU_ALPIN, AlpineTheme.BLANC_NEIGE);
         btnUsager.addActionListener(e -> {
             onOuvrirConsole.run();
             onCommandeConsole.accept("2");
         });
 
-        JButton btnGestionnaire = AlpineTheme.creerBoutonAlpin("🛠️ Espace Gestionnaire", AlpineTheme.VERT_SAPIN, AlpineTheme.BLANC_NEIGE);
+        JButton btnGestionnaire = AlpineTheme.creerBoutonAlpin("Espace Gestionnaire", AlpineTheme.VERT_SAPIN, AlpineTheme.BLANC_NEIGE);
         btnGestionnaire.addActionListener(e -> {
             onOuvrirConsole.run();
             onCommandeConsole.accept("3");
         });
 
-        JButton btnDomaine = AlpineTheme.creerBoutonAlpin("🗺️ Changer de Domaine", new Color(255, 255, 255, 45), AlpineTheme.BLANC_NEIGE);
+        JButton btnDomaine = AlpineTheme.creerBoutonAlpin("Changer de Domaine", new Color(255, 255, 255, 45), AlpineTheme.BLANC_NEIGE);
         btnDomaine.addActionListener(e -> {
             onOuvrirConsole.run();
             onCommandeConsole.accept("1");
@@ -152,15 +152,15 @@ public class WelcomePanel extends JPanel {
         JPanel statsGrid = new JPanel(new GridLayout(1, 4, 14, 0));
         statsGrid.setOpaque(false);
 
-        statSommetsValue = new JLabel("—");
-        statPistesValue = new JLabel("—");
-        statRemonteesValue = new JLabel("—");
-        statOuvertureValue = new JLabel("—");
+        statSommetsValue = new JLabel("-");
+        statPistesValue = new JLabel("-");
+        statRemonteesValue = new JLabel("-");
+        statOuvertureValue = new JLabel("-");
 
-        statsGrid.add(creerCarteStat("📍 Sommets & POI", statSommetsValue, AlpineTheme.BLEU_GLACIER));
-        statsGrid.add(creerCarteStat("⛷️ Pistes du domaine", statPistesValue, AlpineTheme.PISTE_VERTE));
-        statsGrid.add(creerCarteStat("🚡 Remontées", statRemonteesValue, AlpineTheme.ORANGE_SOLAIRE));
-        statsGrid.add(creerCarteStat("✅ État d'ouverture", statOuvertureValue, AlpineTheme.BLEU_ALPIN));
+        statsGrid.add(creerCarteStat("Sommets & POI", statSommetsValue, AlpineTheme.BLEU_GLACIER));
+        statsGrid.add(creerCarteStat("Pistes du domaine", statPistesValue, AlpineTheme.PISTE_VERTE));
+        statsGrid.add(creerCarteStat("Remontees", statRemonteesValue, AlpineTheme.ORANGE_SOLAIRE));
+        statsGrid.add(creerCarteStat("Etat d'ouverture", statOuvertureValue, AlpineTheme.BLEU_ALPIN));
 
         bottomContainer.add(domaineNomLabel, BorderLayout.NORTH);
         bottomContainer.add(statsGrid, BorderLayout.CENTER);
@@ -224,7 +224,7 @@ public class WelcomePanel extends JPanel {
         int ouverts = nbPistesOuvertes + nbRemonteesOuvertes;
         int pct = total > 0 ? (int) Math.round((ouverts * 100.0) / total) : 100;
 
-        domaineNomLabel.setText("🏔️ Domaine actif : " + domaine.getNom() + " — " + domaine.getDescription());
+        domaineNomLabel.setText("Domaine actif : " + domaine.getNom() + " - " + domaine.getDescription());
         statSommetsValue.setText(nbSommets + " sommets");
         statPistesValue.setText(nbPistesOuvertes + " / " + nbPistes + " ouvertes");
         statRemonteesValue.setText(nbRemonteesOuvertes + " / " + nbRemontees + " ouvertes");
@@ -272,12 +272,12 @@ public class WelcomePanel extends JPanel {
         int w = getWidth();
         int h = getHeight();
 
-        // Fond dégradé alpin
+        // Fond degrade alpin
         GradientPaint skyBg = new GradientPaint(0, 0, AlpineTheme.BLEU_NUIT, 0, h, AlpineTheme.BLEU_ALPIN);
         g2.setPaint(skyBg);
         g2.fillRect(0, 0, w, h);
 
-        // Image panoramique avec léger effet parallax et fondu d'apparition
+        // Image panoramique avec leger effet parallax et fondu d'apparition
         if (panoramaImage != null && w > 0 && h > 0) {
             float alpha = Math.max(0.15f, Math.min(1.0f, fadeProgress));
             g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
@@ -291,7 +291,7 @@ public class WelcomePanel extends JPanel {
             g2.drawImage(panoramaImage, drawX, drawY, drawW, drawH, null);
         }
 
-        // Voile dégradé pour garantir un contraste optimal des textes
+        // Voile degrade pour garantir un contraste optimal des textes
         g2.setComposite(AlphaComposite.SrcOver);
         GradientPaint veil = new GradientPaint(
                 0, 0, new Color(16, 43, 70, 215),
@@ -300,7 +300,7 @@ public class WelcomePanel extends JPanel {
         g2.setPaint(veil);
         g2.fillRect(0, 0, w, h);
 
-        // Emblème discret en haut à droite
+        // Embleme discret en haut a droite
         if (emblemImage != null && w > 500) {
             g2.drawImage(emblemImage, w - 108, 28, 66, 66, null);
         }

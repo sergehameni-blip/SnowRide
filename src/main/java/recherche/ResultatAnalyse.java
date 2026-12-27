@@ -72,15 +72,15 @@ public class ResultatAnalyse {
     public String afficher() {
         StringBuilder sb = new StringBuilder();
         sb.append("==================================================\n");
-        sb.append("       RÉSULTAT DE L'ANALYSE D'IMPACT\n");
+        sb.append("       RESULTAT DE L'ANALYSE D'IMPACT\n");
         sb.append("==================================================\n");
         if (arcAnalyse != null) {
-            sb.append(String.format("Équipement ciblé : %s (%s)%n", arcAnalyse.getNom(), arcAnalyse.getId()));
+            sb.append(String.format("Equipement cible : %s (%s)%n", arcAnalyse.getNom(), arcAnalyse.getId()));
             sb.append(String.format("Liaison : %s -> %s%n",
                     arcAnalyse.getSommetDepart().getNom(), arcAnalyse.getSommetArrivee().getNom()));
         }
         if (sommetReference != null) {
-            sb.append(String.format("Point d'accès de référence : %s (%s)%n",
+            sb.append(String.format("Point d'acces de reference : %s (%s)%n",
                     sommetReference.getNom(), sommetReference.getId()));
         }
         sb.append("--------------------------------------------------\n");
@@ -88,7 +88,7 @@ public class ResultatAnalyse {
         sb.append("--------------------------------------------------\n");
 
         if (sommetsInaccessibles.isEmpty()) {
-            sb.append("✓ Aucun sommet n'est devenu inaccessible. L'impact est nul sur la connectivité globale.\n");
+            sb.append("OK Aucun sommet n'est devenu inaccessible. L'impact est nul sur la connectivite globale.\n");
         } else {
             sb.append(String.format("Sommets devenus inaccessibles (%d) :%n", sommetsInaccessibles.size()));
             for (Sommet s : sommetsInaccessibles) {

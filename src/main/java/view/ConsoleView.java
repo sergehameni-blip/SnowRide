@@ -81,7 +81,7 @@ public class ConsoleView {
             if (!input.isEmpty()) {
                 return input;
             }
-            System.out.println("Ce champ ne peut pas être vide.");
+            System.out.println("Ce champ ne peut pas etre vide.");
         }
     }
 
@@ -99,9 +99,9 @@ public class ConsoleView {
                 if (valeur >= min) {
                     return valeur;
                 }
-                System.out.printf("La valeur doit être supérieure ou égale à %.1f.%n", min);
+                System.out.printf("La valeur doit etre superieure ou egale a %.1f.%n", min);
             } catch (NumberFormatException e) {
-                System.out.println("Saisie invalide, veuillez entrer un nombre décimal.");
+                System.out.println("Saisie invalide, veuillez entrer un nombre decimal.");
             }
         }
     }
@@ -116,19 +116,19 @@ public class ConsoleView {
             if (input.equals("N") || input.equals("NON")) {
                 return false;
             }
-            System.out.println("Veuillez répondre par 'O' (Oui) ou 'N' (Non).");
+            System.out.println("Veuillez repondre par 'O' (Oui) ou 'N' (Non).");
         }
     }
 
     public void actualiserDomaine(domaineskiable.DomaineSkiable domaine) {
         if (gui != null && domaine != null) {
             gui.actualiserGraphe(domaine);
-            gui.mettreAJourStatut("🏔️ Domaine actif : " + domaine.getNom() + " (" + domaine.getNombreSommets() + " sommets, "
-                    + domaine.getNombrePistes() + " pistes, " + domaine.getNombreRemontees() + " remontées)");
+            gui.mettreAJourStatut(" Domaine actif : " + domaine.getNom() + " (" + domaine.getNombreSommets() + " sommets, "
+                    + domaine.getNombrePistes() + " pistes, " + domaine.getNombreRemontees() + " remontees)");
         }
     }
 
     public void fermer() {
-        // Optionnel : ne ferme pas System.in s'il est réutilisé
+        // Optionnel : ne ferme pas System.in s'il est reutilise
     }
 }

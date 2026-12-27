@@ -84,7 +84,7 @@ public class AlgorithmeTarjan {
 
     public static ResultatAnalyse analyserAccessibilite(Graphe graphe, Sommet depart, Arc arcFerme) {
         if (graphe == null || depart == null) {
-            return new ResultatAnalyse(arcFerme, depart, List.of(), List.of(), List.of(), List.of(), "Paramètres invalides");
+            return new ResultatAnalyse(arcFerme, depart, List.of(), List.of(), List.of(), List.of(), "Parametres invalides");
         }
 
         Set<String> accessiblesAvant = AlgorithmeBFS.trouverSommetsAtteignables(graphe, depart.getId());
@@ -106,7 +106,7 @@ public class AlgorithmeTarjan {
                 Sommet s = graphe.getSommetParId(id);
                 if (s != null) {
                     encoreAccessibles.add(s);
-                    // Vérifier si un chemin orienté existe pour revenir au départ pendant que l'arc est fermé
+                    // Verifier si un chemin oriente existe pour revenir au depart pendant que l'arc est ferme
                     Set<String> atteignablesDepuisS = AlgorithmeBFS.trouverSommetsAtteignables(graphe, s.getId());
                     if (!s.equals(depart) && !atteignablesDepuisS.contains(depart.getId())) {
                         sansRetour.add(s);
@@ -128,7 +128,7 @@ public class AlgorithmeTarjan {
         }
 
         String impactDesc = inaccessibles.isEmpty() && sansRetour.isEmpty()
-                ? "La fermeture n'isole aucun sommet supplémentaire depuis " + depart.getNom() + "."
+                ? "La fermeture n'isole aucun sommet supplementaire depuis " + depart.getNom() + "."
                 : "Impact de fermeture : " + inaccessibles.size() + " sommet(s) inaccessible(s), "
                 + sansRetour.size() + " sommet(s) sans retour possible vers " + depart.getNom() + ".";
 

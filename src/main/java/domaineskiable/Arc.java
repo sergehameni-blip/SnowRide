@@ -14,23 +14,23 @@ public abstract class Arc {
 
     protected Arc(String id, String nom, EtatArc etat, Sommet sommetDepart, Sommet sommetArrivee) {
         if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("L'identifiant de l'arc ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("L'identifiant de l'arc ne peut pas etre nul ou vide.");
         }
         if (nom == null || nom.isBlank()) {
-            throw new IllegalArgumentException("Le nom de l'arc ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("Le nom de l'arc ne peut pas etre nul ou vide.");
         }
         if (etat == null) {
-            throw new IllegalArgumentException("L'état de l'arc ne peut pas être nul.");
+            throw new IllegalArgumentException("L'etat de l'arc ne peut pas etre nul.");
         }
         if (sommetDepart == null) {
-            throw new IllegalArgumentException("Le sommet de départ ne peut pas être nul.");
+            throw new IllegalArgumentException("Le sommet de depart ne peut pas etre nul.");
         }
         if (sommetArrivee == null) {
-            throw new IllegalArgumentException("Le sommet d'arrivée ne peut pas être nul.");
+            throw new IllegalArgumentException("Le sommet d'arrivee ne peut pas etre nul.");
         }
         if (sommetDepart.equals(sommetArrivee)) {
             throw new IllegalArgumentException(
-                    "Le sommet de départ et d'arrivée ne peuvent pas être identiques : " + sommetDepart.getId());
+                    "Le sommet de depart et d'arrivee ne peuvent pas etre identiques : " + sommetDepart.getId());
         }
         this.id = id;
         this.nom = nom;
@@ -73,7 +73,7 @@ public abstract class Arc {
 
     public void setEtat(EtatArc etat) {
         if (etat == null) {
-            throw new IllegalArgumentException("L'état de l'arc ne peut pas être nul.");
+            throw new IllegalArgumentException("L'etat de l'arc ne peut pas etre nul.");
         }
         this.etat = etat;
     }

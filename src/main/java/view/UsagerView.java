@@ -21,9 +21,9 @@ public class UsagerView {
         System.out.println("Nom         : " + domaine.getNom());
         System.out.println("Identifiant : " + domaine.getId());
         System.out.println("Description : " + domaine.getDescription());
-        System.out.printf("Sommets     : %d points géographiques%n", domaine.getGraphe().getNombreSommets());
-        System.out.printf("Équipements : %d liaisons (pistes & remontées)%n", domaine.getGraphe().getNombreArcs());
-        System.out.printf("Services    : %d points d'intérêt répertoriés%n", domaine.getPointsInteret().size());
+        System.out.printf("Sommets     : %d points geographiques%n", domaine.getGraphe().getNombreSommets());
+        System.out.printf("Equipements : %d liaisons (pistes & remontees)%n", domaine.getGraphe().getNombreArcs());
+        System.out.printf("Services    : %d points d'interet repertories%n", domaine.getPointsInteret().size());
         System.out.println("==================================================");
     }
 
@@ -31,10 +31,10 @@ public class UsagerView {
         System.out.println();
         System.out.println("-----------------------------------------------------------------------------------------");
         System.out.printf("%-6s | %-20s | %-8s | %-10s | %-10s | %-12s | %-12s%n",
-                "ID", "Nom de la piste", "Niveau", "Longueur", "Durée est.", "Départ", "Arrivée");
+                "ID", "Nom de la piste", "Niveau", "Longueur", "Duree est.", "Depart", "Arrivee");
         System.out.println("-----------------------------------------------------------------------------------------");
         if (pistes.isEmpty()) {
-            System.out.println("   Aucune piste correspondant aux critères.");
+            System.out.println("   Aucune piste correspondant aux criteres.");
         } else {
             for (Piste p : pistes) {
                 System.out.printf("%-6s | %-20s | %-8s | %6.0f m  | %6.1f min | %-12s | %-12s%n",
@@ -49,10 +49,10 @@ public class UsagerView {
         System.out.println();
         System.out.println("-----------------------------------------------------------------------------------------");
         System.out.printf("%-6s | %-22s | %-14s | %-10s | %-12s | %-12s%n",
-                "ID", "Nom de la remontée", "Type", "Durée", "Gare départ", "Gare arrivée");
+                "ID", "Nom de la remontee", "Type", "Duree", "Gare depart", "Gare arrivee");
         System.out.println("-----------------------------------------------------------------------------------------");
         if (remontees.isEmpty()) {
-            System.out.println("   Aucune remontée mécanique disponible.");
+            System.out.println("   Aucune remontee mecanique disponible.");
         } else {
             for (RemonteeMecanique r : remontees) {
                 System.out.printf("%-6s | %-22s | %-14s | %6.1f min | %-12s | %-12s%n",
@@ -67,10 +67,10 @@ public class UsagerView {
         System.out.println();
         System.out.println("-----------------------------------------------------------------------------------------");
         System.out.printf("%-6s | %-25s | %-25s | %-15s%n",
-                "ID", "Infrastructure / Service", "Type", "Sommet associé");
+                "ID", "Infrastructure / Service", "Type", "Sommet associe");
         System.out.println("-----------------------------------------------------------------------------------------");
         if (points.isEmpty()) {
-            System.out.println("   Aucun point d'intérêt enregistré.");
+            System.out.println("   Aucun point d'interet enregistre.");
         } else {
             for (PointInteret pi : points) {
                 System.out.printf("%-6s | %-25s | %-25s | %-15s%n",
@@ -84,7 +84,7 @@ public class UsagerView {
     public void afficherItineraire(Itineraire itineraire) {
         System.out.println();
         if (itineraire == null || itineraire.estVide()) {
-            System.out.println("[RÉSULTAT] Aucun itinéraire trouvé entre ces deux points avec les critères choisis.");
+            System.out.println("[RESULTAT] Aucun itineraire trouve entre ces deux points avec les criteres choisis.");
             return;
         }
         System.out.println(itineraire.afficher());
@@ -93,7 +93,7 @@ public class UsagerView {
     public void afficherParcoursGlisse(ParcoursGlisse parcours) {
         System.out.println();
         if (parcours == null || parcours.estVide()) {
-            System.out.println("[RÉSULTAT] Aucun parcours de glisse satisfaisant l'ensemble des critères n'a été trouvé.");
+            System.out.println("[RESULTAT] Aucun parcours de glisse satisfaisant l'ensemble des criteres n'a ete trouve.");
             return;
         }
         System.out.println(parcours.afficher());

@@ -26,17 +26,17 @@ public final class AlpineTheme {
     public static final Color VERT_SAPIN     = new Color(0x28, 0x59, 0x43); // #285943
     public static final Color ORANGE_SOLAIRE = new Color(0xF2, 0xA5, 0x41); // #F2A541
 
-    // Couleurs informatives réglementaires (pistes & remontées)
+    // Couleurs informatives reglementaires (pistes & remontees)
     public static final Color PISTE_VERTE    = new Color(0x2E, 0xA0, 0x43);
     public static final Color PISTE_BLEUE    = new Color(0x28, 0x78, 0xA8);
     public static final Color PISTE_ROUGE    = new Color(0xD9, 0x38, 0x3A);
     public static final Color PISTE_NOIRE    = new Color(0x1B, 0x24, 0x30);
     public static final Color ARC_FERME      = new Color(0x94, 0xA3, 0xB8);
 
-    public static final Color REMONTEE_OUVERTE = new Color(0x28, 0x8A, 0x56);
+    public static final Color REMONTEE_OUVERTE = new Color(0x8E, 0x44, 0xAD);
     public static final Color REMONTEE_FERMEE  = new Color(0xD9, 0x38, 0x3A);
 
-    // Typographie cohérente
+    // Typographie coherente
     public static final Font FONT_HERO       = new Font("Segoe UI", Font.BOLD, 30);
     public static final Font FONT_SUBHERO    = new Font("Segoe UI", Font.PLAIN, 15);
     public static final Font FONT_TITLE      = new Font("Segoe UI", Font.BOLD, 17);

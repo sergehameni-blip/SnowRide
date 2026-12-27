@@ -17,16 +17,16 @@ public class DomaineSkiable {
 
     public DomaineSkiable(String id, String nom, String description, Graphe graphe) {
         if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("L'identifiant du domaine ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("L'identifiant du domaine ne peut pas etre nul ou vide.");
         }
         if (nom == null || nom.isBlank()) {
-            throw new IllegalArgumentException("Le nom du domaine ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("Le nom du domaine ne peut pas etre nul ou vide.");
         }
         if (description == null) {
-            throw new IllegalArgumentException("La description du domaine ne peut pas être nulle.");
+            throw new IllegalArgumentException("La description du domaine ne peut pas etre nulle.");
         }
         if (graphe == null) {
-            throw new IllegalArgumentException("Le graphe du domaine ne peut pas être nul.");
+            throw new IllegalArgumentException("Le graphe du domaine ne peut pas etre nul.");
         }
         this.id = id;
         this.nom = nom;
@@ -46,7 +46,7 @@ public class DomaineSkiable {
     }
 
     public void sauvegarder() {
-        // Opération de sauvegarde déléguée au repository
+        // Operation de sauvegarde deleguee au repository
     }
 
     public String getId() {

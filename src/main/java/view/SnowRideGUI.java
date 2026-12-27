@@ -52,7 +52,7 @@ public class SnowRideGUI extends JFrame {
     private final PrintStream guiPrintStream;
 
     public SnowRideGUI() {
-        super("❄️ SnowRide – Station des Alpes Connectée (ECE ING2)");
+        super(" SnowRide - Station des Alpes Connectee (ECE ING2)");
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1200, 780);
@@ -61,7 +61,7 @@ public class SnowRideGUI extends JFrame {
         setLayout(new BorderLayout(0, 0));
         getContentPane().setBackground(AlpineTheme.GRIS_MONTAGNE);
 
-        // 1. En-tête Alpin
+        // 1. En-tete Alpin
         JPanel topPanel = new JPanel(new BorderLayout(12, 0));
         topPanel.setBackground(AlpineTheme.BLEU_NUIT);
         topPanel.setBorder(BorderFactory.createEmptyBorder(10, 18, 10, 18));
@@ -84,11 +84,11 @@ public class SnowRideGUI extends JFrame {
         statusLabel.setFont(AlpineTheme.FONT_BODY);
         statusLabel.setForeground(AlpineTheme.BLEU_GLACIER);
 
-        JButton btnToggleAnim = AlpineTheme.creerBoutonAlpin("⚡ Animations : ON", new Color(40, 120, 168, 140), AlpineTheme.BLANC_NEIGE);
+        JButton btnToggleAnim = AlpineTheme.creerBoutonAlpin("Animations : ON", new Color(40, 120, 168, 140), AlpineTheme.BLANC_NEIGE);
         btnToggleAnim.addActionListener(e -> {
             boolean nouveau = !AlpineTheme.isAnimationsActivees();
             AlpineTheme.setAnimationsActivees(nouveau);
-            btnToggleAnim.setText(nouveau ? "⚡ Animations : ON" : "⚡ Animations : OFF");
+            btnToggleAnim.setText(nouveau ? "Animations : ON" : "Animations : OFF");
             repaint();
         });
 
@@ -131,7 +131,7 @@ public class SnowRideGUI extends JFrame {
         scrollPane.setBorder(BorderFactory.createLineBorder(new Color(30, 55, 82)));
         consoleContainer.add(scrollPane, BorderLayout.CENTER);
 
-        // Panneau latéral raccourcis dans l'onglet Console
+        // Panneau lateral raccourcis dans l'onglet Console
         JPanel sidePanel = new JPanel(new GridLayout(6, 1, 8, 8));
         sidePanel.setBackground(AlpineTheme.BLEU_NUIT);
         sidePanel.setBorder(BorderFactory.createCompoundBorder(
@@ -140,16 +140,16 @@ public class SnowRideGUI extends JFrame {
         ));
         sidePanel.setPreferredSize(new Dimension(215, 0));
 
-        sidePanel.add(creerBoutonRaccourci("🏔️ Changer Domaine", AlpineTheme.BLEU_ALPIN, "1"));
-        sidePanel.add(creerBoutonRaccourci("🎿 Espace Usager", AlpineTheme.VERT_SAPIN, "2"));
-        sidePanel.add(creerBoutonRaccourci("🛠️ Gestionnaire", new Color(45, 85, 120), "3"));
-        sidePanel.add(creerBoutonRaccourci("ℹ️ Infos Domaine", new Color(55, 95, 130), "4"));
+        sidePanel.add(creerBoutonRaccourci("Changer Domaine", AlpineTheme.BLEU_ALPIN, "1"));
+        sidePanel.add(creerBoutonRaccourci("Espace Usager", AlpineTheme.VERT_SAPIN, "2"));
+        sidePanel.add(creerBoutonRaccourci("Gestionnaire", new Color(45, 85, 120), "3"));
+        sidePanel.add(creerBoutonRaccourci("Infos Domaine", new Color(55, 95, 130), "4"));
 
-        JButton btnEffacer = AlpineTheme.creerBoutonAlpin("🧹 Effacer Écran", new Color(75, 90, 110), AlpineTheme.BLANC_NEIGE);
+        JButton btnEffacer = AlpineTheme.creerBoutonAlpin("Effacer Ecran", new Color(75, 90, 110), AlpineTheme.BLANC_NEIGE);
         btnEffacer.addActionListener(e -> terminalArea.setText(""));
         sidePanel.add(btnEffacer);
 
-        sidePanel.add(creerBoutonRaccourci("🚪 Quitter (5)", AlpineTheme.PISTE_ROUGE, "5"));
+        sidePanel.add(creerBoutonRaccourci("Quitter (5)", AlpineTheme.PISTE_ROUGE, "5"));
         consoleContainer.add(sidePanel, BorderLayout.EAST);
 
         // Barre de saisie console
@@ -171,7 +171,7 @@ public class SnowRideGUI extends JFrame {
                 BorderFactory.createEmptyBorder(6, 10, 6, 10)
         ));
 
-        btnEnvoyer = AlpineTheme.creerBoutonAlpin("Envoyer ↵", AlpineTheme.ORANGE_SOLAIRE, AlpineTheme.BLEU_NUIT);
+        btnEnvoyer = AlpineTheme.creerBoutonAlpin("Envoyer ", AlpineTheme.ORANGE_SOLAIRE, AlpineTheme.BLEU_NUIT);
         inputField.addActionListener(e -> soumettreEntree());
         btnEnvoyer.addActionListener(e -> soumettreEntree());
 
@@ -191,11 +191,11 @@ public class SnowRideGUI extends JFrame {
         dashboardScroll.setBorder(null);
         dashboardScroll.getVerticalScrollBar().setUnitIncrement(14);
 
-        tabbedPane.addTab("🏔️ Accueil", welcomePanel);
-        tabbedPane.addTab("🌐 Carte 3D Interactive", skiMap3DPanel);
-        tabbedPane.addTab("🗺️ Graphe 2D", graphePanel);
-        tabbedPane.addTab("📊 Tableaux de Bord", dashboardScroll);
-        tabbedPane.addTab("💻 Console Interactive", consoleContainer);
+        tabbedPane.addTab("Accueil", welcomePanel);
+        tabbedPane.addTab("Carte 3D Interactive", skiMap3DPanel);
+        tabbedPane.addTab("Graphe 2D", graphePanel);
+        tabbedPane.addTab("Tableaux de Bord", dashboardScroll);
+        tabbedPane.addTab("Console Interactive", consoleContainer);
 
         add(tabbedPane, BorderLayout.CENTER);
 
@@ -280,7 +280,7 @@ public class SnowRideGUI extends JFrame {
             return;
         }
 
-        JLabel header = new JLabel("📊 Tableau de Bord Temps Réel — " + domaine.getNom());
+        JLabel header = new JLabel("Tableau de Bord Temps Reel - " + domaine.getNom());
         header.setFont(AlpineTheme.FONT_TITLE);
         header.setForeground(AlpineTheme.BLEU_NUIT);
         header.setAlignmentX(LEFT_ALIGNMENT);
@@ -316,7 +316,7 @@ public class SnowRideGUI extends JFrame {
         niveauxGrid.add(creerCarteJauge("Pistes Bleues", ouvNiv[1], totalNiv[1], AlpineTheme.PISTE_BLEUE));
         niveauxGrid.add(creerCarteJauge("Pistes Rouges", ouvNiv[2], totalNiv[2], AlpineTheme.PISTE_ROUGE));
         niveauxGrid.add(creerCarteJauge("Pistes Noires", ouvNiv[3], totalNiv[3], AlpineTheme.PISTE_NOIRE));
-        niveauxGrid.add(creerCarteJauge("Remontées", ouvRem, totalRem, AlpineTheme.REMONTEE_OUVERTE));
+        niveauxGrid.add(creerCarteJauge("Remontees", ouvRem, totalRem, AlpineTheme.REMONTEE_OUVERTE));
 
         dashboardContentPanel.add(niveauxGrid);
         dashboardContentPanel.add(Box.createVerticalStrut(16));
@@ -327,7 +327,7 @@ public class SnowRideGUI extends JFrame {
         infraCard.setBorder(AlpineTheme.bordureCarte());
         infraCard.setAlignmentX(LEFT_ALIGNMENT);
 
-        JLabel infraTitle = new JLabel("🚡 État des Remontées Mécaniques & Capacités Horaires");
+        JLabel infraTitle = new JLabel("Etat des Remontees Mecaniques & Capacites Horaires");
         infraTitle.setFont(AlpineTheme.FONT_SUBTITLE);
         infraTitle.setForeground(AlpineTheme.BLEU_NUIT);
         infraCard.add(infraTitle);
@@ -335,8 +335,8 @@ public class SnowRideGUI extends JFrame {
 
         for (Arc arc : domaine.getGraphe().getArcs()) {
             if (arc instanceof RemonteeMecanique r) {
-                String badge = r.getEtat() == EtatArc.OUVERT ? "🟢 OUVERT" : "🔴 FERMÉ";
-                JLabel row = new JLabel(String.format("%s  |  %s (%s) — %s → %s  •  %.1f min  •  Capacité : %d sk/h",
+                String badge = r.getEtat() == EtatArc.OUVERT ? "OUVERT" : "FERME";
+                JLabel row = new JLabel(String.format("%s  |  %s (%s) - %s  ->  %s   |   %.1f min   |   Capacite : %d sk/h",
                         badge, r.getNom(), r.getTypeRemontee().getLibelle(),
                         r.getSommetDepart().getNom(), r.getSommetArrivee().getNom(),
                         r.getDureeEstimee(), r.getCapaciteSkieursHeure()));

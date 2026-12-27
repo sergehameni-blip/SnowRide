@@ -16,16 +16,16 @@ public class PointInteret {
 
     public PointInteret(String id, String nom, TypeInfrastructure typeInfrastructure, Sommet sommetAssocie, String description) {
         if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("L'identifiant du point d'intérêt ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("L'identifiant du point d'interet ne peut pas etre nul ou vide.");
         }
         if (nom == null || nom.isBlank()) {
-            throw new IllegalArgumentException("Le nom du point d'intérêt ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("Le nom du point d'interet ne peut pas etre nul ou vide.");
         }
         if (typeInfrastructure == null) {
-            throw new IllegalArgumentException("Le type d'infrastructure ne peut pas être nul.");
+            throw new IllegalArgumentException("Le type d'infrastructure ne peut pas etre nul.");
         }
         if (sommetAssocie == null) {
-            throw new IllegalArgumentException("Le sommet associé ne peut pas être nul.");
+            throw new IllegalArgumentException("Le sommet associe ne peut pas etre nul.");
         }
         this.id = id;
         this.nom = nom;

@@ -36,19 +36,19 @@ public class CriteresRecherche {
                               double dureeMaxMinutes, int longueurMaxMetres,
                               int nbDescentesMin, boolean avecRetour) {
         if (niveauMax == null) {
-            throw new IllegalArgumentException("Le niveau maximum ne peut pas être nul.");
+            throw new IllegalArgumentException("Le niveau maximum ne peut pas etre nul.");
         }
         if (typesRemonteeAutorises == null) {
-            throw new IllegalArgumentException("La liste des types de remontées autorisés ne peut pas être nulle.");
+            throw new IllegalArgumentException("La liste des types de remontees autorises ne peut pas etre nulle.");
         }
         if (dureeMaxMinutes <= 0) {
-            throw new IllegalArgumentException("La durée maximale doit être strictement positive.");
+            throw new IllegalArgumentException("La duree maximale doit etre strictement positive.");
         }
         if (longueurMaxMetres <= 0) {
-            throw new IllegalArgumentException("La longueur maximale doit être strictement positive.");
+            throw new IllegalArgumentException("La longueur maximale doit etre strictement positive.");
         }
         if (nbDescentesMin < 0) {
-            throw new IllegalArgumentException("Le nombre minimum de descentes ne peut pas être négatif.");
+            throw new IllegalArgumentException("Le nombre minimum de descentes ne peut pas etre negatif.");
         }
         this.niveauMax = niveauMax;
         this.typesRemonteeAutorises = new ArrayList<>(typesRemonteeAutorises);
@@ -69,7 +69,7 @@ public class CriteresRecherche {
 
     public boolean arcEstAutorise(Arc arc) {
         if (arc == null) {
-            throw new IllegalArgumentException("L'arc à vérifier ne peut pas être nul.");
+            throw new IllegalArgumentException("L'arc a verifier ne peut pas etre nul.");
         }
         if (!arc.estEmpruntable()) {
             return false;
@@ -99,7 +99,7 @@ public class CriteresRecherche {
 
     public void setNiveauMax(NiveauPiste niveauMax) {
         if (niveauMax == null) {
-            throw new IllegalArgumentException("Le niveau maximum ne peut pas être nul.");
+            throw new IllegalArgumentException("Le niveau maximum ne peut pas etre nul.");
         }
         this.niveauMax = niveauMax;
     }
@@ -110,7 +110,7 @@ public class CriteresRecherche {
 
     public void setTypesRemonteeAutorises(List<TypeRemontee> typesRemonteeAutorises) {
         if (typesRemonteeAutorises == null || typesRemonteeAutorises.isEmpty()) {
-            throw new IllegalArgumentException("La liste des types de remontées autorisés ne peut pas être nulle ou vide.");
+            throw new IllegalArgumentException("La liste des types de remontees autorises ne peut pas etre nulle ou vide.");
         }
         this.typesRemonteeAutorises = new ArrayList<>(typesRemonteeAutorises);
     }
@@ -121,7 +121,7 @@ public class CriteresRecherche {
 
     public void setDureeMaxMinutes(double dureeMaxMinutes) {
         if (dureeMaxMinutes <= 0) {
-            throw new IllegalArgumentException("La durée maximale doit être strictement positive.");
+            throw new IllegalArgumentException("La duree maximale doit etre strictement positive.");
         }
         this.dureeMaxMinutes = dureeMaxMinutes;
     }
@@ -132,7 +132,7 @@ public class CriteresRecherche {
 
     public void setLongueurMaxMetres(int longueurMaxMetres) {
         if (longueurMaxMetres <= 0) {
-            throw new IllegalArgumentException("La longueur maximale doit être strictement positive.");
+            throw new IllegalArgumentException("La longueur maximale doit etre strictement positive.");
         }
         this.longueurMaxMetres = longueurMaxMetres;
     }
@@ -143,7 +143,7 @@ public class CriteresRecherche {
 
     public void setNbDescentesMin(int nbDescentesMin) {
         if (nbDescentesMin < 0) {
-            throw new IllegalArgumentException("Le nombre minimum de descentes ne peut pas être négatif.");
+            throw new IllegalArgumentException("Le nombre minimum de descentes ne peut pas etre negatif.");
         }
         this.nbDescentesMin = nbDescentesMin;
     }
@@ -175,8 +175,8 @@ public class CriteresRecherche {
     @Override
     public String toString() {
         return "CriteresRecherche[niveauMax=" + niveauMax
-                + ", dureeMax=" + (dureeMaxMinutes == Double.MAX_VALUE ? "illimitée" : dureeMaxMinutes + "min")
-                + ", longueurMax=" + (longueurMaxMetres == Integer.MAX_VALUE ? "illimitée" : longueurMaxMetres + "m")
+                + ", dureeMax=" + (dureeMaxMinutes == Double.MAX_VALUE ? "illimitee" : dureeMaxMinutes + "min")
+                + ", longueurMax=" + (longueurMaxMetres == Integer.MAX_VALUE ? "illimitee" : longueurMaxMetres + "m")
                 + ", nbDescentesMin=" + nbDescentesMin
                 + ", avecRetour=" + avecRetour + "]";
     }

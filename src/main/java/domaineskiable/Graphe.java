@@ -28,7 +28,7 @@ public class Graphe {
 
     public void ajouterSommet(Sommet s) {
         if (s == null) {
-            throw new IllegalArgumentException("Le sommet à ajouter ne peut pas être nul.");
+            throw new IllegalArgumentException("Le sommet a ajouter ne peut pas etre nul.");
         }
         sommets.put(s.getId(), s);
         listeAdjacence.putIfAbsent(s.getId(), new ArrayList<>());
@@ -36,15 +36,15 @@ public class Graphe {
 
     public void ajouterArc(Arc a) {
         if (a == null) {
-            throw new IllegalArgumentException("L'arc à ajouter ne peut pas être nul.");
+            throw new IllegalArgumentException("L'arc a ajouter ne peut pas etre nul.");
         }
         if (!sommets.containsKey(a.getSommetDepart().getId())) {
             throw new IllegalArgumentException(
-                    "Le sommet de départ n'existe pas dans le graphe : " + a.getSommetDepart().getId());
+                    "Le sommet de depart n'existe pas dans le graphe : " + a.getSommetDepart().getId());
         }
         if (!sommets.containsKey(a.getSommetArrivee().getId())) {
             throw new IllegalArgumentException(
-                    "Le sommet d'arrivée n'existe pas dans le graphe : " + a.getSommetArrivee().getId());
+                    "Le sommet d'arrivee n'existe pas dans le graphe : " + a.getSommetArrivee().getId());
         }
         listeAdjacence.get(a.getSommetDepart().getId()).add(a);
         arcs.put(a.getId(), a);

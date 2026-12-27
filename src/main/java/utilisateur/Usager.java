@@ -16,7 +16,7 @@ public class Usager extends Utilisateur {
     public Usager(String profil, NiveauPiste niveauSkieur) {
         super(profil);
         if (niveauSkieur == null) {
-            throw new IllegalArgumentException("Le niveau du skieur ne peut pas être nul.");
+            throw new IllegalArgumentException("Le niveau du skieur ne peut pas etre nul.");
         }
         this.niveauSkieur = niveauSkieur;
     }
@@ -36,7 +36,7 @@ public class Usager extends Utilisateur {
 
     public void setNiveauSkieur(NiveauPiste niveauSkieur) {
         if (niveauSkieur == null) {
-            throw new IllegalArgumentException("Le niveau du skieur ne peut pas être nul.");
+            throw new IllegalArgumentException("Le niveau du skieur ne peut pas etre nul.");
         }
         this.niveauSkieur = niveauSkieur;
     }

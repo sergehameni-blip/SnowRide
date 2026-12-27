@@ -1,10 +1,10 @@
 package enumeration;
 
 public enum TypeRemontee {
-    TELESIEGE("Télésiège"),
-    TELECABINE("Télécabine"),
-    TELEPHERIQUE("Téléphérique"),
-    TELESKI("Téléski"),
+    TELESIEGE("Telesiege"),
+    TELECABINE("Telecabine"),
+    TELEPHERIQUE("Telepherique"),
+    TELESKI("Teleski"),
     TAPIS("Tapis roulant");
 
     private final String libelle;

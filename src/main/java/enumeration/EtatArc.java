@@ -2,7 +2,7 @@ package enumeration;
 
 public enum EtatArc {
     OUVERT("Ouvert"),
-    FERME("Fermé");
+    FERME("Ferme");
 
     private final String libelle;
 

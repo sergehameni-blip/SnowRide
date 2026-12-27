@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
@@ -18,60 +19,118 @@ import java.util.Set;
 
 public class AlgorithmeEdmondsKarp {
 
+    /** Demande horaire par defaut utilisee uniquement comme hypothese explicite de demonstration. */
+    public static final int DEMANDE_DEMO_PAR_DEFAUT = 1000;
+
+    /**
+     * Arete du graphe residuel associee individuellement a un arc du domaine.
+     * Permet de distinguer les flots de deux arcs paralleles reliant les memes sommets.
+     */
+    private static final class AreteResiduelle {
+        final String origine;
+        final String destination;
+        final double capaciteInitiale;
+        double capaciteResiduelle;
+        AreteResiduelle opposee;
+
+        AreteResiduelle(String origine, String destination, double capaciteInitiale, double capaciteResiduelle) {
+            this.origine = origine;
+            this.destination = destination;
+            this.capaciteInitiale = capaciteInitiale;
+            this.capaciteResiduelle = capaciteResiduelle;
+        }
+    }
+
     public static ResultatFluxCapacite calculerFlotMaximal(Graphe graphe, Sommet source, Sommet puits) {
-        if (graphe == null || source == null || puits == null || source.equals(puits)) {
-            return new ResultatFluxCapacite(source, puits, 0.0, Collections.emptyList(), Collections.emptyList(), Collections.emptyMap());
+        return calculerFlotMaximal(graphe, source, puits, null, false);
+    }
+
+    public static ResultatFluxCapacite calculerFlotMaximal(Graphe graphe, Sommet source, Sommet puits,
+                                                           Integer demandeSkieursHeure,
+                                                           boolean demandeEstHypotheseDemo) {
+        if (demandeSkieursHeure != null && demandeSkieursHeure <= 0) {
+            throw new IllegalArgumentException(
+                    "La demande horaire doit etre strictement positive (obtenu : " + demandeSkieursHeure + ").");
         }
 
-        // 1. Initialiser le réseau résiduel
-        // capacityMap : clé = u -> v, valeur = capacité résiduelle
-        Map<String, Map<String, Double>> capaciteResiduelle = new HashMap<>();
-        Map<String, Arc> arcMap = new HashMap<>();
+        Map<String, Double> flotParArc = new LinkedHashMap<>();
+        if (graphe != null) {
+            for (Arc arc : graphe.getArcs()) {
+                flotParArc.put(arc.getId(), 0.0);
+            }
+        }
+
+        if (graphe == null || source == null || puits == null || source.equals(puits)
+                || graphe.getSommetParId(source.getId()) == null
+                || graphe.getSommetParId(puits.getId()) == null) {
+            return new ResultatFluxCapacite(source, puits, 0.0,
+                    Collections.emptyList(), Collections.emptyList(), Collections.emptyMap(),
+                    flotParArc, demandeSkieursHeure, demandeEstHypotheseDemo);
+        }
+
+        // 1. Construire le reseau residuel arc par arc (sans fusionner les arcs paralleles)
+        Map<String, List<AreteResiduelle>> adjacence = new HashMap<>();
+        Map<String, AreteResiduelle> aretesDirectes = new LinkedHashMap<>();
 
         for (Sommet s : graphe.getSommets()) {
-            capaciteResiduelle.put(s.getId(), new HashMap<>());
+            adjacence.put(s.getId(), new ArrayList<>());
         }
 
-        for (Arc arc : graphe.getArcs()) {
-            if (arc.estEmpruntable()) {
-                String u = arc.getSommetDepart().getId();
-                String v = arc.getSommetArrivee().getId();
-                double cap = arc.getCapaciteHoraire();
+        // Parcourir les arcs via listeAdjacence pour conserver un ordre deterministe (ordre d'ajout)
+        for (Sommet s : graphe.getSommets()) {
+            for (Arc arc : graphe.getArcsDepuis(s.getId())) {
+                if (arc.estEmpruntable()) {
+                    String u = arc.getSommetDepart().getId();
+                    String v = arc.getSommetArrivee().getId();
+                    double cap = arc.getCapaciteHoraire();
 
-                capaciteResiduelle.get(u).put(v, capaciteResiduelle.get(u).getOrDefault(v, 0.0) + cap);
-                capaciteResiduelle.get(v).putIfAbsent(u, 0.0);
-                arcMap.put(u + "->" + v, arc);
+                    if (cap > 0 && adjacence.containsKey(u) && adjacence.containsKey(v)) {
+                        AreteResiduelle directe = new AreteResiduelle(u, v, cap, cap);
+                        AreteResiduelle retour = new AreteResiduelle(v, u, cap, 0.0);
+                        directe.opposee = retour;
+                        retour.opposee = directe;
+
+                        adjacence.get(u).add(directe);
+                        adjacence.get(v).add(retour);
+                        aretesDirectes.put(arc.getId(), directe);
+                    }
+                }
             }
         }
 
         double flotMax = 0.0;
-        Map<String, String> parent = new HashMap<>();
+        Map<String, AreteResiduelle> parent = new HashMap<>();
 
-        // 2. Recherche itérative de chemins augmentants par BFS (Edmonds-Karp)
-        while (bfsCheminAugmentant(capaciteResiduelle, source.getId(), puits.getId(), parent)) {
-            // Trouver la capacité résiduelle minimale le long du chemin trouvé
+        // 2. Recherche iterative de chemins augmentants par BFS (Edmonds-Karp)
+        while (bfsCheminAugmentant(adjacence, source.getId(), puits.getId(), parent)) {
             double flotChemin = Double.MAX_VALUE;
             String v = puits.getId();
             while (!v.equals(source.getId())) {
-                String u = parent.get(v);
-                flotChemin = Math.min(flotChemin, capaciteResiduelle.get(u).get(v));
-                v = u;
+                AreteResiduelle edge = parent.get(v);
+                flotChemin = Math.min(flotChemin, edge.capaciteResiduelle);
+                v = edge.origine;
             }
 
-            // Mettre à jour les capacités résiduelles
             v = puits.getId();
             while (!v.equals(source.getId())) {
-                String u = parent.get(v);
-                capaciteResiduelle.get(u).put(v, capaciteResiduelle.get(u).get(v) - flotChemin);
-                capaciteResiduelle.get(v).put(u, capaciteResiduelle.get(v).get(u) + flotChemin);
-                v = u;
+                AreteResiduelle edge = parent.get(v);
+                edge.capaciteResiduelle -= flotChemin;
+                edge.opposee.capaciteResiduelle += flotChemin;
+                v = edge.origine;
             }
 
             flotMax += flotChemin;
             parent.clear();
         }
 
-        // 3. Déterminer la coupe minimale (sommets atteignables depuis la source dans le graphe résiduel)
+        // Enregistrer le flot individuel de chaque arc par son identifiant
+        for (Map.Entry<String, AreteResiduelle> entry : aretesDirectes.entrySet()) {
+            AreteResiduelle directe = entry.getValue();
+            double flotArc = Math.max(0.0, directe.opposee.capaciteResiduelle);
+            flotParArc.put(entry.getKey(), flotArc);
+        }
+
+        // 3. Determiner la coupe minimale (sommets atteignables depuis la source dans le graphe residuel)
         Set<String> atteignables = new HashSet<>();
         Queue<String> q = new ArrayDeque<>();
         q.add(source.getId());
@@ -79,9 +138,9 @@ public class AlgorithmeEdmondsKarp {
 
         while (!q.isEmpty()) {
             String u = q.poll();
-            for (Map.Entry<String, Double> entry : capaciteResiduelle.get(u).entrySet()) {
-                if (entry.getValue() > 0 && atteignables.add(entry.getKey())) {
-                    q.add(entry.getKey());
+            for (AreteResiduelle edge : adjacence.getOrDefault(u, Collections.emptyList())) {
+                if (edge.capaciteResiduelle > 0 && atteignables.add(edge.destination)) {
+                    q.add(edge.destination);
                 }
             }
         }
@@ -97,17 +156,21 @@ public class AlgorithmeEdmondsKarp {
                 coupeMin.add(arc);
                 if (arc instanceof RemonteeMecanique r) {
                     goulots.add(r);
-                    saturationMap.put(r.getId(), 1.0); // 100% saturé sur la coupe minimale
+                    double taux = (demandeSkieursHeure != null && r.getCapaciteHoraire() > 0)
+                            ? (double) demandeSkieursHeure / r.getCapaciteHoraire()
+                            : 1.0;
+                    saturationMap.put(r.getId(), taux);
                 }
             }
         }
 
-        return new ResultatFluxCapacite(source, puits, flotMax, goulots, coupeMin, saturationMap);
+        return new ResultatFluxCapacite(source, puits, flotMax, goulots, coupeMin, saturationMap,
+                flotParArc, demandeSkieursHeure, demandeEstHypotheseDemo);
     }
 
-    private static boolean bfsCheminAugmentant(Map<String, Map<String, Double>> capacite,
+    private static boolean bfsCheminAugmentant(Map<String, List<AreteResiduelle>> adjacence,
                                                String source, String puits,
-                                               Map<String, String> parent) {
+                                               Map<String, AreteResiduelle> parent) {
         Set<String> visites = new HashSet<>();
         Queue<String> file = new ArrayDeque<>();
         file.add(source);
@@ -119,22 +182,16 @@ public class AlgorithmeEdmondsKarp {
                 return true;
             }
 
-            for (Map.Entry<String, Double> entry : capacite.get(u).entrySet()) {
-                String v = entry.getKey();
-                double capRes = entry.getValue();
-                if (capRes > 0 && !visites.contains(v)) {
-                    visites.add(v);
-                    parent.put(v, u);
-                    file.add(v);
+            for (AreteResiduelle edge : adjacence.getOrDefault(u, Collections.emptyList())) {
+                if (edge.capaciteResiduelle > 0 && visites.add(edge.destination)) {
+                    parent.put(edge.destination, edge);
+                    file.add(edge.destination);
                 }
             }
         }
         return false;
     }
 
-    /**
-     * Identifie les remontées mécaniques dont le taux de charge dépasse le seuil de saturation donné.
-     */
     public static List<RemonteeMecanique> identifierGoulotsEtranglement(Graphe graphe, double seuilSaturation) {
         List<RemonteeMecanique> goulots = new ArrayList<>();
         if (graphe == null) {

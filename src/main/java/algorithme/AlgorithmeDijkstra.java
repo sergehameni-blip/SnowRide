@@ -68,10 +68,10 @@ public class AlgorithmeDijkstra {
 
                 double poidsArc;
                 if (crit.isMinimiserRemontees()) {
-                    // Minimiser les remontées mécaniques : poids 1 pour remontée, 0 pour piste
+                    // Minimiser les remontees mecaniques : poids 1 pour remontee, 0 pour piste
                     poidsArc = (arc instanceof domaineskiable.RemonteeMecanique) ? 1.0 : 0.0;
                 } else if (arc instanceof domaineskiable.RemonteeMecanique rm) {
-                    // Prise en compte du temps d'attente lié à la saturation
+                    // Prise en compte du temps d'attente lie a la saturation
                     poidsArc = rm.getDureeEstimee() + rm.getTempsAttenteEstime();
                 } else {
                     poidsArc = arc.getPoids();
@@ -107,9 +107,6 @@ public class AlgorithmeDijkstra {
         return new Itineraire(cheminInverse);
     }
 
-    /**
-     * Recherche le service le plus proche (ex: RESTAURANT, POSTE_SECOURS, SANITAIRES).
-     */
     public static java.util.Optional<Itineraire> trouverServicePlusProche(Graphe graphe, Sommet depart,
                                                                          enumeration.TypeInfrastructure type,
                                                                          CriteresRecherche criteres) {

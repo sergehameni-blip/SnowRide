@@ -1,10 +1,11 @@
 package enumeration;
 
+// Vitesse moyenne indicative en km/h pour estimer la duree depuis la longueur.
 public enum NiveauPiste {
-    VERTE("Verte", 15.0),
-    BLEUE("Bleue", 25.0),
-    ROUGE("Rouge", 40.0),
-    NOIRE("Noire", 60.0);
+    VERTE("Verte", 12.0),
+    BLEUE("Bleue", 18.0),
+    ROUGE("Rouge", 24.0),
+    NOIRE("Noire", 30.0);
 
     private final String libelle;
     private final double vitesseMoyenneKmH;

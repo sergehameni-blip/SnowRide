@@ -29,10 +29,10 @@ public class Gestionnaire extends Utilisateur {
     public Gestionnaire(String profil, String login, String motDePasse) {
         super(profil);
         if (login == null || login.isBlank()) {
-            throw new IllegalArgumentException("Le login du gestionnaire ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("Le login du gestionnaire ne peut pas etre nul ou vide.");
         }
         if (motDePasse == null || motDePasse.isBlank()) {
-            throw new IllegalArgumentException("Le mot de passe ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("Le mot de passe ne peut pas etre nul ou vide.");
         }
         this.login = login;
         this.motDePasseHash = hashMD5(motDePasse);
@@ -67,10 +67,10 @@ public class Gestionnaire extends Utilisateur {
 
     public void modifierEtatArc(Arc arc, EtatArc nouvelEtat) {
         if (arc == null) {
-            throw new IllegalArgumentException("L'arc à modifier ne peut pas être nul.");
+            throw new IllegalArgumentException("L'arc a modifier ne peut pas etre nul.");
         }
         if (nouvelEtat == null) {
-            throw new IllegalArgumentException("Le nouvel état ne peut pas être nul.");
+            throw new IllegalArgumentException("Le nouvel etat ne peut pas etre nul.");
         }
         arc.setEtat(nouvelEtat);
     }
@@ -97,14 +97,14 @@ public class Gestionnaire extends Utilisateur {
 
     public void setLogin(String login) {
         if (login == null || login.isBlank()) {
-            throw new IllegalArgumentException("Le login ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("Le login ne peut pas etre nul ou vide.");
         }
         this.login = login;
     }
 
     public void setMotDePasse(String nouveauMotDePasse) {
         if (nouveauMotDePasse == null || nouveauMotDePasse.isBlank()) {
-            throw new IllegalArgumentException("Le nouveau mot de passe ne peut pas être nul ou vide.");
+            throw new IllegalArgumentException("Le nouveau mot de passe ne peut pas etre nul ou vide.");
         }
         this.motDePasseHash = hashMD5(nouveauMotDePasse);
     }

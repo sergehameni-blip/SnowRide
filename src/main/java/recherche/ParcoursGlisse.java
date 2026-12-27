@@ -101,11 +101,11 @@ public class ParcoursGlisse {
 
     public String afficher() {
         if (arcs.isEmpty()) {
-            return "Aucun parcours de glisse trouvé répondant aux critères demandés.";
+            return "Aucun parcours de glisse trouve repondant aux criteres demandes.";
         }
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("=== PARCOURS DE GLISSE (%s) ===%n", estCircuit ? "Circuit en boucle" : "Parcours linéaire"));
-        sb.append(String.format("Durée estimée : %.1f min | Longueur skiable : %d m | Nombre de descentes : %d%n",
+        sb.append(String.format("=== PARCOURS DE GLISSE (%s) ===%n", estCircuit ? "Circuit en boucle" : "Parcours lineaire"));
+        sb.append(String.format("Duree estimee : %.1f min | Longueur skiable : %d m | Nombre de descentes : %d%n",
                 dureeTotal, longueurTotal, nbDescentes));
         sb.append("--------------------------------------------------\n");
         int etape = 1;
